@@ -63,12 +63,13 @@ export async function LoginUser(req,res){                    //To run await, the
            } 
         
     }
-    catch(error){                                                       //If the lines are not running, it is a connection error.
-        res.status(500).json({
-           error:"database connection un successfully"})
+    catch(error) {
+    console.error("Login Error:", error);
 
-
-
-    }
+    res.status(500).json({
+        error: "Login failed",
+        details: error.message
+    });
+}
 }
 
