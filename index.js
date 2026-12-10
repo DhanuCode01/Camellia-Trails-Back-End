@@ -76,7 +76,8 @@ app.use("/api/order",OrderRouter);
  */
 
 
-app.listen(5000,()=>{
-    console.log("Server port 5000 is running ")
-    
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
 });
